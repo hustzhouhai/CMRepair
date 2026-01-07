@@ -1,0 +1,38 @@
+CC = g++ -std=c++11
+CLIBS = -pthread
+CFLAGS = -g -Wall -O2 -lm -lrt
+OBJ_DIR = obj
+UTIL_DIR = Util
+Jerasure_Dir = Jerasure
+JERASURE_LIB = Jerasure/jerasure.o Jerasure/galois.o Jerasure/reed_sol.o Jerasure/cauchy.o 
+all: jerasure tinyxml2.o Config.o Coordinator.o PeerNode.o Tool.o CMRepairPeerNode CMRepairCoordinator
+
+jerasure: 
+	cd Jerasure/ && make && cd ..
+
+tinyxml2.o: Util/tinyxml2.cpp Util/tinyxml2.h
+	$(CC) $(CFLAGS) -c $<  
+
+Config.o: Config.cc tinyxml2.o
+	$(CC) $(CFLAGS) -c $<
+
+Socket.o: Socket.cc 
+	$(CC) $(CFLAGS) -c $<
+
+Tool.o: Tool.cc /usr/local/lib/libsockpp.so
+	$(CC) $(CFLAGS) -c $<
+
+Coordinator.o: Coordinator.cc Config.o Socket.o Tool.o /usr/local/lib/libsockpp.so
+	$(CC) $(CFLAGS) -c $< 
+
+PeerNode.o: PeerNode.cc Socket.o Tool.o /usr/local/lib/libsockpp.so
+	$(CC) $(CFLAGS) -c $< 
+
+CMRepairPeerNode: CMRepairPeerNode.cc PeerNode.o Config.o Socket.o tinyxml2.o Tool.o /usr/local/lib/libsockpp.so task.hh 
+	$(CC) $(CFLAGS) -o $@ $^ $(CLIBS) $(JERASURE_LIB)
+
+CMRepairCoordinator: CMRepairCoordinator.cc Coordinator.o Config.o Socket.o tinyxml2.o Tool.o /usr/local/lib/libsockpp.so task.hh
+	$(CC) $(CFLAGS) -o $@ $^ $(CLIBS) $(JERASURE_LIB)
+
+clean:
+	rm CMRepairCoordinator CMRepairPeerNode *.o Jerasure/*.o

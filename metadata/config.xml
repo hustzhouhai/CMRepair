@@ -1,0 +1,27 @@
+<setting>
+<attribute><name>erasure_code_k</name><value>2</value></attribute>
+<attribute><name>erasure_code_n</name><value>3</value></attribute>
+<attribute><name>peer_node_num</name><value>6</value></attribute>
+<attribute><name>rack_num</name><value>3</value></attribute>
+<attribute><name>block_size</name><value>4</value></attribute>
+<attribute><name>stripe_num</name><value>4</value></attribute>
+<attribute><name>peer_node_ips</name>
+<!-- cluster 1 -->
+<value>172.17.0.3</value>
+<value>172.17.0.4</value>
+<!-- cluster 2 -->
+<value>172.17.0.5</value>
+<value>172.17.0.6</value>
+<!-- cluster 3 -->
+<value>172.17.0.7</value>
+<value>172.17.0.8</value>
+</attribute>
+<attribute><name>proxy_ips</name>
+<value>172.17.0.9</value>
+<value>172.17.0.10</value>
+<value>172.17.0.11</value>
+</attribute>
+<attribute><name>coordinator_ip</name><value>172.17.0.2</value></attribute>
+<attribute><name>local_ip</name><value>172.17.0.2</value></attribute>
+<attribute><name>local_data_path</name><value>/root/cmr-data</value></attribute>
+</setting>
